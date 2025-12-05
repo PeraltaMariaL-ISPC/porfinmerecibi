@@ -110,29 +110,17 @@
     </section>
 
     <aside class="right card">
-      <h3 style="margin-top:0">Estado del proyecto</h3>
-      <p class="muted">Progreso: <strong>En desarrollo</strong></p>
-      <p class="muted">Última actualización: <strong id="updated">Hoy</strong></p>
-
-      <div style="margin-top:18px">
-        <p class="muted">Publicado en GitHub Pages: <span id="ghpages">No</span></p>
-        <p style="margin-top:10px">Puedes encontrar el código fuente en <span class="muted">github.com/tu-usuario/tu-repo</span></p>
-      </div>
-
-      <div style="margin-top:16px">
-        <p class="muted">Síguenos:</p>
-        <div style="display:flex;gap:8px;margin-top:8px">
-          <a class="btn" href="#">Twitter</a>
-          <a class="btn" href="#">GitHub</a>
-        </div>
-      </div>
+      <h3 style="margin-top:0">Visitas</h3>
+      <p class="muted">Este sitio ha sido visitado:</p>
+      <h2 id="visitas" style="margin:10px 0;">0</h2>
+      <p class="muted">gracias por tu visita 🙌</p>
     </aside>
   </main>
 
   <script>
     // Countdown example (set launchDate variable below)
-    const launchDate = new Date();
-    launchDate.setDate(launchDate.getDate() + 14); // por defecto 14 días desde hoy
+    // Countdown fijo al 20/12/2025 23:00
+    const launchDate = new Date('2025-12-20T23:00:00');
 
     function updateCountdown(){
       const now = new Date();
@@ -148,6 +136,12 @@
     }
     updateCountdown();
     setInterval(updateCountdown, 1000);
+
+    // Contador de visitas simple (LocalStorage)
+    let visitas = Number(localStorage.getItem('visitas') || 0);
+    visitas++;
+    localStorage.setItem('visitas', visitas);
+    document.getElementById('visitas').textContent = visitas;(updateCountdown, 1000);
 
     // Simple detection for GitHub Pages (only informative)
     const isGhPages = location.hostname.endsWith('github.io');
