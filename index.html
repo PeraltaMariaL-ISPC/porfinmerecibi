@@ -1,152 +1,484 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Estamos construyendo | Próximamente</title>
-  <meta name="description" content="Sitio web en construcción — volveremos pronto." />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Gracias por Acompañarme!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-  <style>
-    :root{
-      --bg:#0f1724; /* dark navy */
-      --card:#0b1220;
-      --accent:#ffb86b; /* warm yellow */
-      --muted:#94a3b8;
-      --glass: rgba(255,255,255,0.04);
-      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
-    }
-    *{box-sizing:border-box}
-    body{
-      margin:0;min-height:100vh;background:linear-gradient(180deg,var(--bg),#08101a);color:#e6eef6;display:flex;align-items:center;justify-content:center;padding:40px;
-    }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0f0c29;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
 
-    .wrap{max-width:980px;width:100%;display:grid;grid-template-columns:1fr 420px;gap:32px;align-items:center}
-    @media (max-width:900px){.wrap{grid-template-columns:1fr;gap:20px;padding:20px}}
+        /* Partículas flotantes de fondo */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
 
-    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:16px;padding:36px;box-shadow:0 8px 30px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: float-particle 15s infinite;
+        }
 
-    h1{font-size:clamp(28px,4vw,42px);margin:0 0 10px;letter-spacing:-0.02em}
-    p.lead{color:var(--muted);margin:0 0 24px}
+        @keyframes float-particle {
+            0%, 100% {
+                transform: translateY(0) translateX(0) scale(1);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px) scale(0);
+                opacity: 0;
+            }
+        }
 
-    .hero-graphic{display:flex;align-items:center;justify-content:center;height:300px}
-    .construction{
-      width:260px;height:220px;position:relative;
-    }
-    /* simple animated crane made with css shapes */
-    .crane-base{position:absolute;left:24px;bottom:0;width:40px;height:160px;background:linear-gradient(180deg,#222,#111);border-radius:6px}
-    .boom{position:absolute;left:44px;top:12px;width:220px;height:8px;background:linear-gradient(90deg,var(--accent),#ffd9a8);transform-origin:0 4px;transform:rotate(-8deg);border-radius:6px}
-    .hook{position:absolute;left:230px;top:36px;width:18px;height:18px;border-radius:4px;background:var(--accent);box-shadow:0 6px 18px rgba(0,0,0,0.5)}
-    .hook::after{content:"";position:absolute;left:50%;top:-36px;width:2px;height:36px;background:linear-gradient(#ffd9a8,#ffb86b);transform:translateX(-50%)}
-    .moving{position:absolute;left:200px;top:100px;width:60px;height:40px;background:linear-gradient(180deg,#1b2b3a,#0f1b28);border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--accent);font-weight:700}
+        .container {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 30px;
+            padding: 50px 40px;
+            max-width: 700px;
+            width: 100%;
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 1.2s ease-out;
+            position: relative;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+        }
 
-    /* animation */
-    @keyframes swing {0%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}100%{transform:rotate(-6deg)}}
-    .boom{animation:swing 4.5s ease-in-out infinite}
-    @keyframes lift{0%{top:36px}50%{top:68px}100%{top:36px}}
-    .hook{animation:lift 2.4s ease-in-out infinite}
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
 
-    .info{padding:8px 0}
-    .countdown{display:flex;gap:12px;margin:16px 0}
-    .countdown>div{background:var(--glass);padding:12px 14px;border-radius:10px;min-width:72px;text-align:center}
-    .countdown b{display:block;font-size:18px}
-    .contact{display:flex;flex-direction:column;gap:10px}
-    .btn{display:inline-block;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#ffcf9a);color:#08101a;font-weight:700;text-decoration:none}
+        .confetti {
+            position: absolute;
+            top: -10px;
+            width: 10px;
+            height: 10px;
+            background: #f39c12;
+            animation: confetti-fall 3s linear infinite;
+        }
 
-    .right{padding:28px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:12px}
-    .logo{display:flex;align-items:center;gap:12px}
-    .logo .mark{width:46px;height:46px;border-radius:10px;background:linear-gradient(180deg,var(--accent),#ffcf9a);display:grid;place-items:center;color:#08101a;font-weight:800}
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
 
-    footer{margin-top:18px;color:var(--muted);font-size:13px}
+        .robot-icon {
+            font-size: 100px;
+            text-align: center;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.3));
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
 
-    /* small form styles */
-    input[type=email]{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
-    .muted{color:var(--muted);font-size:13px}
-  </style>
+        .robot-icon:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-15px) rotate(5deg);
+            }
+        }
+
+        .robot-name {
+            text-align: center;
+            color: #764ba2;
+            font-size: 1.3em;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            font-size: 3em;
+            margin-bottom: 10px;
+            font-weight: 800;
+            animation: titleGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% {
+                filter: drop-shadow(0 0 10px rgba(102, 126, 234, 0.3));
+            }
+            50% {
+                filter: drop-shadow(0 0 20px rgba(118, 75, 162, 0.5));
+            }
+        }
+
+        .subtitle {
+            color: #764ba2;
+            text-align: center;
+            font-size: 1.3em;
+            margin-bottom: 35px;
+            font-weight: 600;
+        }
+
+        .sparkle {
+            display: inline-block;
+            animation: sparkle 1.5s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+            50% {
+                opacity: 0.7;
+                transform: scale(1.3) rotate(180deg);
+            }
+        }
+
+        .message {
+            color: #2c3e50;
+            line-height: 1.9;
+            font-size: 1.15em;
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .message p {
+            margin-bottom: 20px;
+        }
+
+        .achievements {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 35px 0;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .achievements:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+        }
+
+        .achievements h3 {
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .achievements ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .achievements li {
+            margin: 15px 0;
+            font-size: 1.05em;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .achievements li:hover {
+            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .achievements li::before {
+            content: "🎓 ";
+            margin-right: 8px;
+            font-size: 1.2em;
+        }
+
+        .quote-box {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            text-align: center;
+            font-style: italic;
+            font-size: 1.1em;
+            box-shadow: 0 10px 25px rgba(245, 87, 108, 0.3);
+            position: relative;
+        }
+
+        .quote-box::before {
+            content: '"';
+            font-size: 4em;
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            opacity: 0.3;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+            transition: transform 0.3s ease;
+            box-shadow: 0 5px 15px rgba(245, 87, 108, 0.2);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px) scale(1.05);
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        /* Botón de Selfie */
+        .selfie-button {
+            display: block;
+            margin: 40px auto;
+            padding: 20px 40px;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-size: 1.3em;
+            font-weight: bold;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(56, 239, 125, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .selfie-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(56, 239, 125, 0.6);
+        }
+
+        .selfie-button:active {
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        .selfie-icon {
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #555;
+            font-style: italic;
+            font-size: 1.1em;
+        }
+
+        .heart {
+            color: #e74c3c;
+            font-size: 1.8em;
+            display: inline-block;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.2);
+            }
+            50% {
+                transform: scale(1);
+            }
+        }
+
+        .scroll-indicator {
+            text-align: center;
+            margin-top: 20px;
+            color: #999;
+            font-size: 0.9em;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 25px;
+            }
+            
+            h1 {
+                font-size: 2.2em;
+            }
+            
+            .robot-icon {
+                font-size: 70px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .selfie-button {
+                font-size: 1.1em;
+                padding: 18px 35px;
+            }
+        }
+    </style>
 </head>
 <body>
-  <main class="wrap">
-    <section class="card">
-      <div class="logo" style="margin-bottom:18px">
-        <div class="mark">AC</div>
-        <div>
-          <div style="font-weight:700">Mi Proyecto</div>
-          <div class="muted">Estamos trabajando en algo genial</div>
-        </div>
-      </div>
-
-      <h1>Estamos construyendo la web</h1>
-      <p class="lead">Disculpa las molestias. Estamos trabajando para traerte una experiencia mejor. Vuelve pronto — mientras tanto puedes suscribirte para recibir novedades.</p>
-
-      <div class="hero-graphic">
-        <div class="construction" aria-hidden>
-          <div class="crane-base"></div>
-          <div class="boom"></div>
-          <div class="hook"></div>
-          <div class="moving">BOX</div>
-        </div>
-      </div>
-
-      <div class="info">
-        <div class="countdown" id="countdown" aria-hidden>
-          <div><span class="muted">Días</span><b id="d">---</b></div>
-          <div><span class="muted">Horas</span><b id="h">--</b></div>
-          <div><span class="muted">Min</span><b id="m">--</b></div>
-          <div><span class="muted">Seg</span><b id="s">--</b></div>
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <h1>¡Gracias por Estar Aquí!</h1>
+        
+        <div class="subtitle">
+            <span class="sparkle">✨</span> Este es un momento especial que quiero compartir <span class="sparkle">✨</span>
         </div>
 
-        <div class="contact">
-          <form onsubmit="event.preventDefault(); alert('¡Gracias! Te avisaremos cuando lancemos.');">
-            <label class="muted">Tu correo</label>
-            <input type="email" placeholder="tucorreo@ejemplo.com" required />
-            <div style="display:flex;gap:8px;margin-top:8px">
-              <button class="btn" type="submit">Notificarme</button>
-              <a class="btn" href="mailto:info@ejemplo.com" style="background:transparent;color:var(--accent);border:1px solid rgba(255,255,255,0.04)">Contactar</a>
+        <div class="message">
+            <p>Hoy celebro un logro que demuestra que... <br><strong>Nunca es tarde para perseguir tus sueños!</strong></p>
+            <p>Completé dos tecnicaturas que parecían inalcanzables, pero lo logré 💪 </p>
+            <p style="font-style: italic;">Este camino no habría sido posible sin tu apoyo, tu compañía y tu cariño. <br>Cada desafío superado, cada noche de estudio mientras equilibraba responsabilidades, y cada momento de duda fueron más llevaderos sabiendo que contaba con vos.</p>
+        </div>
+
+        <div class="achievements">
+            <h3>🎯 Mis Logros Alcanzados</h3>
+            <ul>
+                <li>Tecnicatura en Ciencias de Datos e Inteligencia Artificial  📈🤖</li>
+                <li>Tecnicatura en Desarrollo Web y Aplicaciones Digitales  👩🏽‍💻💡</li>
+            </ul>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <span class="stat-number">∞</span>
+                <span class="stat-label">Noches de Estudio</span>
             </div>
-          </form>
+            <div class="stat-card">
+                <span class="stat-number">2</span>
+                <span class="stat-label">Tecnicaturas Completadas</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">0</span>
+                <span class="stat-label">Excusas para Rendirse</span>
+            </div>
         </div>
 
-        <footer>¿Necesitas acceso para testing o quieres colaborar? <a href="mailto:info@ejemplo.com" style="color:var(--accent);text-decoration:none">Escríbenos</a></footer>
-      </div>
-    </section>
+        <div class="quote-box">
+            "Este logro me demostró que cuando realmente queres algo, solo hay que hacerlo; el momento perfecto es ahora"
+        </div>
 
-    <aside class="right card">
-      <h3 style="margin-top:0">Visitas</h3>
-      <p class="muted">Este sitio ha sido visitado:</p>
-      <h2 id="visitas" style="margin:10px 0;">0</h2>
-      <p class="muted">gracias por tu visita 🙌</p>
-    </aside>
-  </main>
+        <hr style="border-top: 2px solid rgb(146, 146, 150); width: 50%; margin: 0 auto;">
 
-  <script>
-    // Countdown example (set launchDate variable below)
-    // Countdown fijo al 20/12/2025 23:00
-    const launchDate = new Date('2025-12-20T23:00:00');
+        <br>
+        <div class="robot-name">Este es Tito</div>
+        <div class="robot-icon" onclick="this.style.animation='none'; setTimeout(() => this.style.animation='', 10);">🤖</div>
 
-    function updateCountdown(){
-      const now = new Date();
-      const diff = Math.max(0, launchDate - now);
-      const d = Math.floor(diff / (1000*60*60*24));
-      const h = Math.floor(diff / (1000*60*60) % 24);
-      const m = Math.floor(diff / (1000*60) % 60);
-      const s = Math.floor(diff / 1000 % 60);
-      document.getElementById('d').textContent = d;
-      document.getElementById('h').textContent = String(h).padStart(2,'0');
-      document.getElementById('m').textContent = String(m).padStart(2,'0');
-      document.getElementById('s').textContent = String(s).padStart(2,'0');
-    }
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
+        <div class="message">
+            <p>Este pequeño robot representa el camino que recorrí en el mundo de la tecnología. Combina todo lo que aprendí: el diseño, la programación y la inteligencia artificial.</p>
+            <p><strong>Quiero que lo tengas como un símbolo de mi gratitud y como recordatorio de que los sueños no tienen fecha de caducidad. Si yo pude, vos también podés lograr lo que te propongas.</strong></p>
+        </div>
 
-    // Contador de visitas simple (LocalStorage)
-    let visitas = Number(localStorage.getItem('visitas') || 0);
-    visitas++;
-    localStorage.setItem('visitas', visitas);
-    document.getElementById('visitas').textContent = visitas;(updateCountdown, 1000);
+        <a href="selfiecam.html" class="selfie-button">
+            <span class="selfie-icon">📸</span>
+            ¡Tomate una Selfie conmigo!
+        </a>
 
-    // Simple detection for GitHub Pages (only informative)
-    const isGhPages = location.hostname.endsWith('github.io');
-    document.getElementById('ghpages').textContent = isGhPages ? 'Sí' : 'No';
-    document.getElementById('updated').textContent = new Date().toLocaleDateString('es-AR');
-  </script>
+        <div class="footer">
+            Con todo mi cariño, admiración y agradecimiento infinito <span class="heart">❤️</span>
+            <div class="scroll-indicator">↓ Gracias por estar en mi camino ↓</div>
+        </div>
+    </div>
+
+    <script>
+        // Crear partículas flotantes
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.width = Math.random() * 5 + 2 + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Crear confetti
+        const colors = ['#f39c12', '#e74c3c', '#3498db', '#2ecc71', '#9b59b6'];
+        for (let i = 0; i < 20; i++) {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random() * 100 + '%';
+            confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.animationDelay = Math.random() * 3 + 's';
+            confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            document.body.appendChild(confetti);
+        }
+    </script>
 </body>
 </html>
