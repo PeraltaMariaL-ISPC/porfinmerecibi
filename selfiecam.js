@@ -15,6 +15,7 @@ const captureBtn = document.getElementById('captureBtn');
 const downloadBtn = document.getElementById('downloadBtn');
 const newPhotoBtn = document.getElementById('newPhotoBtn');
 const galleryBtn = document.getElementById('galleryBtn');
+const albumBtn = document.getElementById('albumBtn');   // Botón album
 const editPhotoBtn = document.getElementById('editPhotoBtn');
 const initialState = document.getElementById('initialState');
 const previewContainer = document.getElementById('previewContainer');
@@ -494,9 +495,12 @@ newPhotoBtn.addEventListener('click', () => {
     if (editPhotoBtn) editPhotoBtn.style.display = 'none';
 });
 
-galleryBtn.addEventListener('click', () => {
-    window.location.href = 'gallery.html';
-});
+// Album
+if (albumBtn) {
+       albumBtn.addEventListener('click', () => {
+           window.location.href = 'album-completo.html';
+     });
+}
 
 // Guardar foto localmente
 function savePhotoLocally(photoData) {

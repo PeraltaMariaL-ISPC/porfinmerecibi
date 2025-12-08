@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📷 Álbum Completo - Graduación</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .controls-bar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .controls-left, .controls-right {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .btn-back {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-editor {
+            background: linear-gradient(135deg, #ffa751 0%, #ffe259 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 167, 81, 0.4);
+        }
+
+        .btn-select-all {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(79, 172, 254, 0.4);
+        }
+
+        .btn-download {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(56, 239, 125, 0.4);
+        }
+
+        .btn-download:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .selection-info {
+            background: transparent;
+            color: black;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+
+        .selection-info.show {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .album-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .photo-card {
+            position: relative;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            animation: photoAppear 0.5s ease;
+        }
+
+        @keyframes photoAppear {
+            from { opacity: 0; transform: scale(0.8) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .photo-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .photo-card.selected {
+            border: 4px solid #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.3);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.7) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 20px;
+            color: white;
+        }
+
+        .photo-card:hover .photo-overlay {
+            opacity: 1;
+        }
+
+        .photo-info {
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+
+        .checkbox-container {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            z-index: 10;
+        }
+
+        .checkbox-container input[type="checkbox"] {
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            position: relative;
+            max-width: 900px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            font-size: 1.5em;
+            cursor: pointer;
+            z-index: 10;
+            transition: transform 0.3s ease;
+        }
+
+        .modal-close:hover {
+            transform: scale(1.1) rotate(90deg);
+        }
+
+        #modalImage {
+            width: 100%;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 60px 20px;
+            color: white;
+        }
+
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid white;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            color: #333;
+        }
+
+        .empty-icon {
+            font-size: 6em;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .stats-bar {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat {
+            display: inline-block;
+            margin: 0 20px;
+        }
+
+        .stat-number {
+            display: block;
+            font-size: 2.5em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 1em;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .controls-bar {
+                flex-direction: column;
+            }
+
+            .controls-left, .controls-right {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .album-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 15px;
+            }
+
+            .photo-card img {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📷 Álbum Completo de la Graduación</h1>
+            <p>Podes ver todas las fotos capturadas con la SeflieCam</p>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat">
+                <span class="stat-number" id="totalPhotos">0</span>
+                <span class="stat-label">Fotos Totales</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number" id="selectedCount">0</span>
+                <span class="stat-label">Seleccionadas</span>
+            </div>
+        </div>
+
+        <div class="controls-bar">
+            <div class="controls-left">
+                <button class="btn btn-back" onclick="window.location.href='selfiecam.html'">
+                    ⬅️ Volver a la Cámara
+                </button>
+                <button class="btn btn-editor" onclick="window.location.href='photo-editor.html'">
+                    ✨ Retocar Foto Descargada
+                </button>
+            </div>
+            <div class="controls-right">
+                <button class="btn btn-select-all" id="selectAllBtn">
+                    ✅ Seleccionar Todas
+                </button>
+                <button class="btn btn-download" id="downloadSelectedBtn" disabled>
+                    📥 Descargar Seleccionadas (<span id="downloadCount">0</span>)
+                </button>
+            </div>
+            <div class="selection-info" id="selectionInfo" style= "text-align: right;">
+                💡 Hacé clic en las fotos para seleccionarlas
+            </div>
+        </div>
+
+        <div id="loadingState" class="loading">
+            <div class="spinner"></div>
+            <p style="font-size: 1.2em;">Cargando álbum...</p>
+        </div>
+
+        <div id="albumGrid" class="album-grid">
+            <!-- Las fotos se cargarán aquí dinámicamente -->
+        </div>
+
+        <div id="emptyState" class="empty-state" style="display: none;">
+            <div class="empty-icon">📸</div>
+            <h2>No se encontraron fotos</h2>
+            <p>Parece que todavía no hay fotos en el álbum</p>
+        </div>
+    </div>
+
+    <!-- Modal para ver foto en grande -->
+    <div class="modal" id="photoModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">✕</button>
+            <img id="modalImage" alt="Foto ampliada">
+            <div class="modal-actions">
+                <button class="btn btn-download" id="modalDownload">
+                    💾 Descargar Esta
+                </button>
+                <button class="btn btn-select-all" id="modalSelect">
+                    ✅ Seleccionar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ⚠️ CONFIGURACIÓN - AJUSTAR SEGÚN DÓNDE ESTÉN LAS FOTOS
+        // Opción 1: Fotos en GitHub (en carpeta /album-photos/)
+        const PHOTOS_BASE_URL = './album-photos/';
+        
+        // Lista de nombres de archivos (ajustar según tus fotos)
+        // Puedes generar esta lista automáticamente o manualmente
+        const photoFiles = [
+            'blob.png',
+            'blob-1.png',
+            'blob-2.png',
+            'blob-3.png',
+            'blob-4.png',
+            'blob-5.png',
+            'blob-6.png',
+            'blob-7.png',
+            'blob-8.png',
+            'blob-9.png',
+            'blob-10.png',
+            'blob-11.png',
+            'blob-12.png',
+            'blob-13.png',
+            'blob-14.png',
+            'blob-15.png',
+            'blob-16.png',
+            'blob-17.png',
+            'blob-18.png',
+            'blob-19.png',
+            'blob-20.png',
+            'blob-21.png',
+            'blob-22.png',
+            'blob-23.png',
+            'blob-24.png',
+            'blob-25.png',
+            'blob-26.png',
+            'blob-27.png',
+            'blob-28.png',
+            'blob-29.png',
+            'blob-30.png',
+            'blob-31.png',
+            'blob-32.png',
+            'blob-33.png',
+        ];
+
+        // Elementos DOM
+        const albumGrid = document.getElementById('albumGrid');
+        const loadingState = document.getElementById('loadingState');
+        const emptyState = document.getElementById('emptyState');
+        const totalPhotosEl = document.getElementById('totalPhotos');
+        const selectedCountEl = document.getElementById('selectedCount');
+        const downloadCountEl = document.getElementById('downloadCount');
+        const selectAllBtn = document.getElementById('selectAllBtn');
+        const downloadSelectedBtn = document.getElementById('downloadSelectedBtn');
+        const photoModal = document.getElementById('photoModal');
+        const modalClose = document.getElementById('modalClose');
+        const modalImage = document.getElementById('modalImage');
+        const modalDownload = document.getElementById('modalDownload');
+        const modalSelect = document.getElementById('modalSelect');
+        const selectionInfo = document.getElementById('selectionInfo');
+
+        let selectedPhotos = new Set();
+        let currentModalPhoto = null;
+        let allPhotos = [];
+
+        // Cargar fotos al iniciar
+        document.addEventListener('DOMContentLoaded', loadAlbum);
+
+        async function loadAlbum() {
+            loadingState.style.display = 'block';
+            albumGrid.style.display = 'none';
+            emptyState.style.display = 'none';
+
+            try {
+                // Generar objetos de fotos
+                allPhotos = photoFiles.map((filename, index) => ({
+                    id: index + 1,
+                    filename: filename,
+                    url: PHOTOS_BASE_URL + filename,
+                    name: filename.replace(/\.[^/.]+$/, '') // Nombre sin extensión
+                }));
+
+                if (allPhotos.length > 0) {
+                    displayPhotos(allPhotos);
+                    totalPhotosEl.textContent = allPhotos.length;
+                } else {
+                    showEmptyState();
+                }
+            } catch (error) {
+                console.error('Error al cargar álbum:', error);
+                showEmptyState();
+            } finally {
+                loadingState.style.display = 'none';
+            }
+        }
+
+        function displayPhotos(photos) {
+            albumGrid.innerHTML = '';
+            albumGrid.style.display = 'grid';
+
+            photos.forEach((photo, index) => {
+                const card = createPhotoCard(photo, index);
+                albumGrid.appendChild(card);
+            });
+
+            selectionInfo.classList.add('show');
+        }
+
+        function createPhotoCard(photo, index) {
+            const card = document.createElement('div');
+            card.className = 'photo-card';
+            card.dataset.photoId = photo.id;
+            
+            // Animación escalonada
+            card.style.animationDelay = `${index * 0.05}s`;
+
+            card.innerHTML = `
+                <div class="checkbox-container">
+                    <input type="checkbox" id="checkbox-${photo.id}" data-photo-id="${photo.id}">
+                </div>
+                <img src="${photo.url}" alt="${photo.name}" loading="lazy">
+                <div class="photo-overlay">
+                    <div class="photo-info">
+                        📷 ${photo.name}
+                    </div>
+                </div>
+            `;
+
+            // Click en la imagen abre el modal
+            card.querySelector('img').addEventListener('click', (e) => {
+                e.stopPropagation();
+                openModal(photo);
+            });
+
+            // Click en checkbox
+            const checkbox = card.querySelector('input[type="checkbox"]');
+            checkbox.addEventListener('change', (e) => {
+                e.stopPropagation();
+                togglePhotoSelection(photo.id, checkbox.checked);
+            });
+
+            // Click en la card selecciona/deselecciona
+            card.addEventListener('click', (e) => {
+                if (e.target.tagName !== 'INPUT') {
+                    checkbox.checked = !checkbox.checked;
+                    togglePhotoSelection(photo.id, checkbox.checked);
+                }
+            });
+
+            return card;
+        }
+
+        function togglePhotoSelection(photoId, selected) {
+            const card = document.querySelector(`.photo-card[data-photo-id="${photoId}"]`);
+            
+            if (selected) {
+                selectedPhotos.add(photoId);
+                card.classList.add('selected');
+            } else {
+                selectedPhotos.delete(photoId);
+                card.classList.remove('selected');
+            }
+
+            updateSelectionUI();
+        }
+
+        function updateSelectionUI() {
+            const count = selectedPhotos.size;
+            selectedCountEl.textContent = count;
+            downloadCountEl.textContent = count;
+            downloadSelectedBtn.disabled = count === 0;
+
+            if (count === allPhotos.length) {
+                selectAllBtn.textContent = '❌ Deseleccionar Todas';
+            } else {
+                selectAllBtn.textContent = '✅ Seleccionar Todas';
+            }
+        }
+
+        // Seleccionar/deseleccionar todas
+        selectAllBtn.addEventListener('click', () => {
+            const shouldSelect = selectedPhotos.size < allPhotos.length;
+            
+            document.querySelectorAll('.photo-card input[type="checkbox"]').forEach(checkbox => {
+                checkbox.checked = shouldSelect;
+                const photoId = parseInt(checkbox.dataset.photoId);
+                togglePhotoSelection(photoId, shouldSelect);
+            });
+        });
+
+        // Descargar fotos seleccionadas
+        downloadSelectedBtn.addEventListener('click', async () => {
+            if (selectedPhotos.size === 0) return;
+
+            const photosToDownload = allPhotos.filter(p => selectedPhotos.has(p.id));
+            
+            if (photosToDownload.length === 1) {
+                // Una sola foto - descarga directa
+                downloadSinglePhoto(photosToDownload[0]);
+            } else {
+                // Múltiples fotos - descargar una por una
+                for (const photo of photosToDownload) {
+                    await downloadSinglePhoto(photo);
+                    await new Promise(resolve => setTimeout(resolve, 500)); // Pequeña pausa entre descargas
+                }
+            }
+        });
+
+        async function downloadSinglePhoto(photo) {
+            try {
+                const response = await fetch(photo.url);
+                const blob = await response.blob();
+                const url = window.URL.createObjectURL(blob);
+                
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = photo.filename;
+                link.click();
+                
+                window.URL.revokeObjectURL(url);
+            } catch (error) {
+                console.error('Error al descargar:', error);
+                // Fallback: abrir en nueva pestaña
+                window.open(photo.url, '_blank');
+            }
+        }
+
+        // Modal
+        function openModal(photo) {
+            currentModalPhoto = photo;
+            modalImage.src = photo.url;
+            photoModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+
+            // Actualizar botón de selección
+            const isSelected = selectedPhotos.has(photo.id);
+            modalSelect.textContent = isSelected ? '❌ Deseleccionar' : '✅ Seleccionar';
+        }
+
+        function closeModal() {
+            photoModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            currentModalPhoto = null;
+        }
+
+        modalClose.addEventListener('click', closeModal);
+        
+        photoModal.addEventListener('click', (e) => {
+            if (e.target === photoModal) closeModal();
+        });
+
+        modalDownload.addEventListener('click', () => {
+            if (currentModalPhoto) {
+                downloadSinglePhoto(currentModalPhoto);
+            }
+        });
+
+        modalSelect.addEventListener('click', () => {
+            if (currentModalPhoto) {
+                const checkbox = document.querySelector(`input[data-photo-id="${currentModalPhoto.id}"]`);
+                checkbox.checked = !checkbox.checked;
+                togglePhotoSelection(currentModalPhoto.id, checkbox.checked);
+                
+                // Actualizar texto del botón
+                const isSelected = selectedPhotos.has(currentModalPhoto.id);
+                modalSelect.textContent = isSelected ? '❌ Deseleccionar' : '✅ Seleccionar';
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && photoModal.classList.contains('active')) {
+                closeModal();
+            }
+        });
+
+        function showEmptyState() {
+            loadingState.style.display = 'none';
+            albumGrid.style.display = 'none';
+            emptyState.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
